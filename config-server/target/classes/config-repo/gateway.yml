@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: gateway
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: customer
+          uri: http://localhost:8081
+          predicates:
+            - Path=/customers/**
+          filters:
+            - StripPrefix=1
+        - id: inventory
+          uri: http://localhost:8082
+          predicates:
+            - Path=/products/**
+          filters:
+            - StripPrefix=1

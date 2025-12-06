@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    config:
+      uri: http://localhost:8888
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+# Static routes as a fallback; dynamic routes can come from Config Server (gateway.yml)
+spring:
+  cloud:
+    gateway:
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env,refresh
+  endpoint:
+    health:
+      show-details: ALWAYS
+
+      routes:
+        - id: customer-static
+          uri: http://localhost:8081
+          predicates:
+            - Path=/customers/**
+          filters:
+            - StripPrefix=1
+        - id: inventory-static
+          uri: http://localhost:8082
+          predicates:
+            - Path=/products/**
+          filters:
+            - StripPrefix=1

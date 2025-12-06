@@ -1,0 +1,6 @@
+com\example\billingservice\BillingController.class
+com\example\billingservice\CustomerClient.class
+com\example\billingservice\Customer.class
+com\example\billingservice\ProductClient.class
+com\example\billingservice\Product.class
+com\example\billingservice\BillingServiceApplication.class
